@@ -1,0 +1,12 @@
+target/
+.env
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+.terraform.tfstate.lock.info

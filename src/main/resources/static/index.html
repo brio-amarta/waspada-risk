@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Waspada · Pemantauan risiko</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body class="risk">
+<header><nav>
+  <svg class="logo" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 4 5 9 9 10 4-1 9-6 9-10V6ZM8 12l3 3 5-6"/></svg>
+  <strong>Waspada</strong>
+  <small>Analis risiko</small>
+  <span class="env">Demo lokal</span>
+</nav></header>
+<main>
+  <section>
+    <div><h1>Pemantauan risiko</h1><p>Tinjau keputusan otomatis dan selesaikan kasus yang tertunda.</p></div>
+    <div class="actions"><button id="reload">Muat ulang</button><button id="new" class="primary">＋ Simulasi risiko</button></div>
+  </section>
+  <div id="cards"></div>
+  <div id="message" role="status"></div>
+  <div class="panel">
+    <div class="row">
+      <h2>Hasil pemeriksaan</h2>
+      <select id="filter" aria-label="Filter status">
+        <option value="">Semua status</option><option value="REVIEW">Perlu tinjauan</option><option value="ALLOW">Diizinkan</option><option value="BLOCK">Diblokir</option>
+      </select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Waktu lokal</th><th>Asal → Tujuan</th><th>Nominal</th><th>Alasan</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div id="empty">Memuat data…</div>
+  </div>
+</main>
+<dialog id="create">
+  <div class="row"><h2>Simulasi risiko</h2><button class="close" aria-label="Tutup">×</button></div>
+  <form id="payment">
+    <label>Rekening asal<input id="from" required pattern="[0-9]{6}" value="100001"></label>
+      <label>Rekening tujuan<input id="to" required pattern="[0-9]{6}" value="100002"></label>
+    <label>Nominal (Rp)<input id="amount" type="number" required min="1" step="1" max="1000000000" value="5000000"></label>
+    <small>Simulasi ikut dihitung dalam frekuensi rekening selama 60 detik.</small>
+    <p class="error" role="alert"></p>
+    <button class="primary">Periksa risiko</button>
+  </form>
+</dialog>
+<dialog id="detail">
+  <div class="row"><h2>Detail pemeriksaan</h2><button class="close" aria-label="Tutup">×</button></div>
+  <div id="facts"></div>
+  <div id="next"></div>
+  <p class="error" role="alert"></p>
+</dialog>
+</body>
+</html>
